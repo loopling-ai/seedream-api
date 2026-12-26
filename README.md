@@ -84,7 +84,7 @@ All five take the same request: only `model` changes.
 | Out | One image a request, a JPEG or a PNG as the model made it: `content_type` says which |
 | Kept | Until you delete it. `image.url` is valid for 7 days; read the generation again for a fresh one |
 | Webhooks | `image.generation.succeeded` and `image.generation.failed` |
-| At once | Up to 20 generations an account, images and videos together |
+| At once | Up to 50 generations an account, images and videos together |
 
 At `16:9`, `1.5K` is 1920 × 1080 pixels, `2K` 2560 × 1440, `3K` 3840 × 2160 and `4K` 5404 × 3040. Other ratios keep about as many pixels.
 
