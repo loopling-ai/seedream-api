@@ -1,6 +1,6 @@
 # Seedream API
 
-Seedream 5.5 costs <!-- prices:start line model=seedream-5.5 -->$0.0154 an image at 1.5K, $0.0269 at 2K and $0.0608 at 3K<!-- prices:end -->, pay as you go. Seedream 5.0 Pro costs <!-- prices:start line model=seedream-5.0-pro -->$0.0346 an image at 1.5K and $0.0693 at 2K<!-- prices:end -->, Seedream 5.0 Flash <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end -->, Seedream 5.0 Lite <!-- prices:start line model=seedream-5.0-lite -->$0.0269 an image at 2K or 4K<!-- prices:end --> and Seedream 4.5 <!-- prices:start line model=seedream-4.5 -->$0.0308 an image at 2K or 4K<!-- prices:end -->. All five are <!-- prices:start below model=seedream-5.5 -->23%<!-- prices:end --> to <!-- prices:start below model=seedream-5.5 tier=volume_20k -->29%<!-- prices:end --> below the official price, depending on volume, and a failed image costs nothing.
+Seedream 5.5 costs <!-- prices:start line model=seedream-5.5 -->$0.0154 an image at 1.5K, $0.0269 at 2K and $0.0608 at 3K<!-- prices:end -->. Seedream 5.0 Pro costs <!-- prices:start line model=seedream-5.0-pro -->$0.0346 an image at 1.5K and $0.0693 at 2K<!-- prices:end -->, Seedream 5.0 Flash <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end -->, Seedream 5.0 Lite <!-- prices:start line model=seedream-5.0-lite -->$0.0269 an image at 2K or 4K<!-- prices:end --> and Seedream 4.5 <!-- prices:start line model=seedream-4.5 -->$0.0308 an image at 2K or 4K<!-- prices:end -->. All five are <!-- prices:start below model=seedream-5.5 -->23%<!-- prices:end --> below the official price, and a failed image costs nothing.
 
 **Same model. Less per image.**
 Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite and 4.5 by REST API: a prompt, and up to 10 images to edit or combine, in; one image out, up to 4K. One key, three calls.
@@ -11,21 +11,21 @@ Model pages: [Seedream 5.5](https://loopling.ai/developers/models/seedream-5.5) 
 
 ## Seedream API price per image
 
-<!-- prices:start ladder models=seedream-5.5,seedream-5.0-pro,seedream-5.0-flash,seedream-5.0-lite,seedream-4.5 -->
-| Model | Size | Official | Pay as you go | From $1,000 | From $5,000 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Seedream 5.5 | 1.5K | $0.0200 | $0.0154 | $0.0148 | $0.0142 |
-| Seedream 5.5 | 2K | $0.0350 | $0.0269 | $0.0259 | $0.0248 |
-| Seedream 5.5 | 3K | $0.0790 | $0.0608 | $0.0584 | $0.0560 |
-| Seedream 5.5 | each reference | $0.0080 | $0.0061 | $0.0059 | $0.0056 |
-| Seedream 5.0 Pro | 1.5K | $0.0450 | $0.0346 | $0.0333 | $0.0319 |
-| Seedream 5.0 Pro | 2K | $0.0900 | $0.0693 | $0.0666 | $0.0639 |
-| Seedream 5.0 Pro | each reference after the first | $0.0030 | $0.0023 | $0.0022 | $0.0021 |
-| Seedream 5.0 Flash | 1.5K or 2K | $0.0180 | $0.0138 | $0.0133 | $0.0127 |
-| Seedream 5.0 Lite | 2K or 4K | $0.0350 | $0.0269 | $0.0259 | $0.0248 |
-| Seedream 4.5 | 2K or 4K | $0.0400 | $0.0308 | $0.0296 | $0.0284 |
+<!-- prices:start official models=seedream-5.5,seedream-5.0-pro,seedream-5.0-flash,seedream-5.0-lite,seedream-4.5 -->
+| Model | Size | Official price | loopling | Below official |
+| --- | --- | ---: | ---: | ---: |
+| Seedream 5.5 | 1.5K | $0.0200 | $0.0154 | 23% |
+| Seedream 5.5 | 2K | $0.0350 | $0.0269 | 23% |
+| Seedream 5.5 | 3K | $0.0790 | $0.0608 | 23% |
+| Seedream 5.5 | each reference | $0.0080 | $0.0061 | 23% |
+| Seedream 5.0 Pro | 1.5K | $0.0450 | $0.0346 | 23% |
+| Seedream 5.0 Pro | 2K | $0.0900 | $0.0693 | 23% |
+| Seedream 5.0 Pro | each reference after the first | $0.0030 | $0.0023 | 23% |
+| Seedream 5.0 Flash | 1.5K or 2K | $0.0180 | $0.0138 | 23% |
+| Seedream 5.0 Lite | 2K or 4K | $0.0350 | $0.0269 | 23% |
+| Seedream 4.5 | 2K or 4K | $0.0400 | $0.0308 | 23% |
 
-US dollars per image, by what the account paid in top-ups in the last 30 days. The prompt is included, and so are reference images where no line gives them a price. Official prices read December 25, 2026; for Seedream 5.0 Pro, the price of single-image generation. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+US dollars per image. The prompt is included, and so are reference images where no line gives them a price. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices read December 27, 2026, for Seedream 5.0 Pro that of single-image generation.
 <!-- prices:end -->
 
 The same figures explained, with what an edit costs: [Seedream API pricing](https://loopling.ai/developers/guides/seedream-api-pricing).
@@ -41,7 +41,7 @@ What 100 and 1,000 images cost:
 | Seedream 5.0 Lite | $0.0269 | $2.69 | $26.90 |
 | Seedream 4.5 | $0.0308 | $3.08 | $30.80 |
 
-Pay as you go, with no reference images. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+With no reference images. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
 <!-- prices:end -->
 
 Your balance counts whole cents, so each image charges a whole number of them, and what rounding up leaves over comes off your next image: together, your images cost their exact sum, rounded up to the cent once.
@@ -341,27 +341,27 @@ Seedream is ByteDance's family of image models. Each makes one image from a prom
 
 ### How much does the Seedream 5.5 API cost per image?
 
-Pay as you go, <!-- prices:start line model=seedream-5.5 -->$0.0154 an image at 1.5K, $0.0269 at 2K and $0.0608 at 3K<!-- prices:end -->, and <!-- prices:start reference model=seedream-5.5 -->$0.0061<!-- prices:end --> more for each reference image. A failed image costs nothing.
+<!-- prices:start line model=seedream-5.5 -->$0.0154 an image at 1.5K, $0.0269 at 2K and $0.0608 at 3K<!-- prices:end -->, and <!-- prices:start reference model=seedream-5.5 -->$0.0061<!-- prices:end --> more for each reference image. A failed image costs nothing.
 
 ### How much does the Seedream 5.0 Pro API cost?
 
-Pay as you go, <!-- prices:start line model=seedream-5.0-pro -->$0.0346 an image at 1.5K and $0.0693 at 2K<!-- prices:end -->. The first reference image is included, and each one after it adds <!-- prices:start reference model=seedream-5.0-pro -->$0.0023<!-- prices:end -->.
+<!-- prices:start line model=seedream-5.0-pro -->$0.0346 an image at 1.5K and $0.0693 at 2K<!-- prices:end -->. The first reference image is included, and each one after it adds <!-- prices:start reference model=seedream-5.0-pro -->$0.0023<!-- prices:end -->.
 
 ### How much does the Seedream 5.0 Lite API cost?
 
-Pay as you go, <!-- prices:start line model=seedream-5.0-lite -->$0.0269 an image at 2K or 4K<!-- prices:end -->: 4K costs what 2K does. Up to 6 reference images are included.
+<!-- prices:start line model=seedream-5.0-lite -->$0.0269 an image at 2K or 4K<!-- prices:end -->: 4K costs what 2K does. Up to 6 reference images are included.
 
 ### How much does the Seedream 4.5 API cost?
 
-Pay as you go, <!-- prices:start line model=seedream-4.5 -->$0.0308 an image at 2K or 4K<!-- prices:end -->, up to 6 reference images included.
+<!-- prices:start line model=seedream-4.5 -->$0.0308 an image at 2K or 4K<!-- prices:end -->, up to 6 reference images included.
 
 ### What is the cheapest Seedream API?
 
-Of the five models, Seedream 5.0 Flash costs the least per image: <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end --> pay as you go, or <!-- prices:start rate model=seedream-5.0-flash size=2K tier=volume_20k -->$0.0127<!-- prices:end --> from $5,000 of top-ups in 30 days, reference images included.
+Of the five models, Seedream 5.0 Flash costs the least per image: <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end -->, reference images included.
 
 ### How much below the official price is it?
 
-Pay as you go is <!-- prices:start below model=seedream-5.5 -->23%<!-- prices:end --> below it, <!-- prices:start below model=seedream-5.5 tier=volume_5k -->26%<!-- prices:end --> from $1,000 of top-ups in 30 days and <!-- prices:start below model=seedream-5.5 tier=volume_20k -->29%<!-- prices:end --> from $5,000, on all five models. Both prices side by side: [the price table](#seedream-api-price-per-image).
+<!-- prices:start below model=seedream-5.5 -->23%<!-- prices:end -->, on all five models: [both prices side by side](#seedream-api-price-per-image).
 
 ### Seedream 5.5 or 5.0 Pro: which costs less?
 

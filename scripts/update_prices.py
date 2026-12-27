@@ -8,21 +8,21 @@ Reads https://loopling.ai/v1/models (no key needed) and rewrites every block bet
 markers is never touched. A file is written only when a figure changed; the date in a
 block moves only then, so a second run with the same catalog changes nothing.
 
-An image model (`type: "image"`) is priced per image, by size: `pricing.usd_payg_per_image`
-and `pricing.volume_tiers[].usd_payg_per_image`. Where reference images are charged, each one
-adds `usd_payg_per_reference_image`, after the first `included_reference_images`. Its kinds:
-  ladder    models=id,id,...         A row a model and size: the official price, then ours at every volume tier.
+An image model (`type: "image"`) is priced per image, by size: `pricing.usd_payg_per_image`.
+Where reference images are charged, each one adds `usd_payg_per_reference_image`, after the
+first `included_reference_images`. Its kinds:
+  official  models=id,id,...         A row a model and size: the official price, ours, and how far below it ours is.
   limits    models=id,id,...         A row a model: its id, sizes, aspect ratios and reference images.
   thousand  models=id,id,... size=S  A row a model: what 1, 100 and 1,000 images of a size cost.
-  line      model=id                 One sentence: the pay-as-you-go price per image, by size.
-  rate      model=id size=S [tier=T] One price per image, pay as you go or at a volume tier (`volume_5k`, ...).
-  reference model=id [tier=T]        What each charged reference image adds.
-  below     model=id [tier=T]        How far under the official price a tier is: `23%`.
+  line      model=id                 One sentence: the price per image, by size.
+  rate      model=id size=S          The price of one image of a size.
+  reference model=id                 What each charged reference image adds.
+  below     model=id                 How far below the official price ours is: `23%`.
   cost      model=id size=S images=N [references=R]
                                      What N images cost, each with R references: their exact sum, rounded up to the cent once.
   each      model=id size=S references=R
                                      The exact price of one image with R references.
-  per       model=id size=S usd=D    How many images D dollars buy, pay as you go.
+  per       model=id size=S usd=D    How many images D dollars buy.
   sizes     model=id                 The sizes on sale, in words: `1.5K` and `2K`.
   ratios    model=id                 The aspect ratios, as code: `1:1`, `16:9`, ...
   refs      model=id                 The most reference images one request takes.
@@ -34,9 +34,7 @@ Video models (`type: "video"`, priced per second) are read for one kind:
                                      Every video model on the same key, its price per second at its
                                      first resolution and where its code lives.
 
-The official price is the maker's own, kept in `OFFICIAL` with the day it was read: the catalog holds ours alone. The
-ladder shows it only while every price in the row is still that official price times the tier's `list_multiplier`,
-rounded down at four decimals: when the official price moves and ours with it, the column goes by itself.
+The official price is the maker's own, kept in `OFFICIAL` with the day it was read: the catalog holds ours alone.
 
 A model of any other type is left out. Standard library only. Exits non-zero, writing nothing,
 when the catalog cannot be read or lacks a model a block names: every table stays as it was.
@@ -59,7 +57,7 @@ RES_ORDER = ["480p", "720p", "1080p", "4k"]
 SIZE_ORDER = ["1K", "1.5K", "2K", "3K", "4K", "8K"]
 # The maker's own API price per image, and per charged reference image, read on OFFICIAL_DAY. For Seedream 5.0 Pro it is the
 # price of single-image generation.
-OFFICIAL_DAY = "December 25, 2026"
+OFFICIAL_DAY = "December 27, 2026"
 OFFICIAL = {
     "seedream-5.5": {"1.5K": 0.02, "2K": 0.035, "3K": 0.079, "reference": 0.008},
     "seedream-5.0-pro": {"1.5K": 0.045, "2K": 0.09, "reference": 0.003},
@@ -135,17 +133,6 @@ def source_line(day: str) -> str:
 # ─── Image models: one price an image, by size ─────────────────────
 
 
-def image_prices(model: dict, tier: str = "") -> dict:
-    """The model's price per image by size: pay as you go, or at the named volume tier."""
-    pricing = model["pricing"]
-    if not tier or tier == "standard":
-        return pricing["usd_payg_per_image"]
-    for t in pricing.get("volume_tiers") or []:
-        if t.get("tier") == tier and positive_prices(t.get("usd_payg_per_image")):
-            return t["usd_payg_per_image"]
-    raise CatalogError(f"{model['id']}: no price per image at tier {tier!r}")
-
-
 def sizes_of(model: dict) -> list[str]:
     prices = model["pricing"]["usd_payg_per_image"]
     return [s for s in SIZE_ORDER if s in prices]
@@ -164,26 +151,9 @@ def constraint(model: dict, key: str) -> int:
     return value
 
 
-def tiers_of(model: dict) -> list[dict]:
-    """The model's volume tiers, pay as you go first, each with a usable price per image."""
-    tiers = model["pricing"].get("volume_tiers") or []
-    if not tiers:
-        raise CatalogError(f"{model['id']}: no volume tiers")
-    for t in tiers:
-        if not positive_prices(t.get("usd_payg_per_image")):
-            raise CatalogError(f"{model['id']}: tier {t.get('tier')!r} has no usable price per image")
-    return sorted(tiers, key=lambda t: t.get("from_usd_topups_30d", 0))
-
-
-def reference_price(model: dict, tier: str = "") -> float:
-    """What each charged reference image adds, pay as you go or at a tier; 0 when references are included."""
-    pricing = model["pricing"]
-    source = pricing
-    if tier and tier != "standard":
-        source = next((t for t in pricing.get("volume_tiers") or [] if t.get("tier") == tier), None)
-        if source is None:
-            raise CatalogError(f"{model['id']}: no tier {tier!r}")
-    value = source.get("usd_payg_per_reference_image", 0)
+def reference_price(model: dict) -> float:
+    """What each charged reference image adds; 0 when references are included."""
+    value = model["pricing"].get("usd_payg_per_reference_image", 0)
     if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
         raise CatalogError(f"{model['id']}: no usable price per reference image")
     return value
@@ -196,57 +166,44 @@ def included_references(model: dict) -> int:
     return value
 
 
-def tier_name(tier: dict) -> str:
-    start = tier.get("from_usd_topups_30d", 0)
-    return "Pay as you go" if not start else f"From ${start:,.0f}"
+def percent_below(ours: float, theirs: float) -> int:
+    """Whole percent, rounded down. (A tenth of a point of room: both prices are rounded to four places.)"""
+    return math.floor((1 - ours / theirs) * 100 + 0.1)
 
 
-def follows(official: float, tiers: list[dict], prices: list[float]) -> bool:
-    """Whether each tier's price is the official one times its multiplier, rounded down at four decimals."""
-    return all(
-        isinstance(t.get("list_multiplier"), (int, float))
-        and math.floor(round(official * t["list_multiplier"] * 10_000, 6)) == round(price * 10_000)
-        for t, price in zip(tiers, prices)
-    )
-
-
-def ladder_rows(model: dict) -> list[tuple[str, float | None, list[float]]]:
-    """A model's rows: (`1.5K or 2K`, the official price, ours at every tier). Sizes at one price share a row."""
-    tiers = tiers_of(model)
-    official = OFFICIAL.get(model["id"], {})
-    grouped: list[tuple[list[str], float | None, list[float]]] = []
+def official_rows(model: dict) -> list[tuple[str, float, float]]:
+    """A model's rows: (`1.5K or 2K`, the official price, ours). Sizes at one price share a row."""
+    theirs, prices = OFFICIAL.get(model["id"], {}), model["pricing"]["usd_payg_per_image"]
+    missing = [s for s in sizes_of(model) if s not in theirs]
+    if missing or (reference_price(model) and "reference" not in theirs):
+        raise CatalogError(f"{model['id']}: no official price at {', '.join(missing) or 'a reference image'}")
+    grouped: list[tuple[list[str], float, float]] = []
     for size in sizes_of(model):
-        prices = [t["usd_payg_per_image"][size] for t in tiers]
-        listed = official.get(size)
-        if grouped and grouped[-1][2] == prices and grouped[-1][1] == listed:
+        if grouped and grouped[-1][1:] == (theirs[size], prices[size]):
             grouped[-1][0].append(size)
         else:
-            grouped.append(([size], listed, prices))
-    rows = [(" or ".join(sizes), listed, prices) for sizes, listed, prices in grouped]
+            grouped.append(([size], theirs[size], prices[size]))
+    rows = [(" or ".join(sizes), official, ours) for sizes, official, ours in grouped]
     if reference_price(model):
         free = included_references(model)
         name = "each reference" if not free else "each reference after the first" + ("" if free == 1 else f" {free}")
-        rows.append((name, official.get("reference"), [reference_price(model, t["tier"]) for t in tiers]))
+        rows.append((name, theirs["reference"], reference_price(model)))
     return rows
 
 
-def render_ladder(models: list[dict], day: str) -> str:
-    tiers = tiers_of(models[0])
-    names = [tier_name(t) for t in tiers]
+def render_official(models: list[dict], day: str) -> str:
     rows = []
     for m in models:
-        if [tier_name(t) for t in tiers_of(m)] != names:
-            raise CatalogError(f"{m['id']}: its volume tiers are not {models[0]['id']}'s")
-        rows += [(m.get("label", m["id"]), tiers_of(m), *row) for row in ladder_rows(m)]
-    listed = all(official is not None and follows(official, own, prices) for _, own, _, official, prices in rows)
-    head = ["Model", "Size", *(["Official"] if listed else []), *names]
-    out = ["| " + " | ".join(head) + " |", "| --- | --- | " + " | ".join("---:" for _ in head[2:]) + " |"]
-    for label, _, size, official, prices in rows:
-        out.append("| " + " | ".join([label, size, *([usd(official)] if listed else []), *(usd(p) for p in prices)]) + " |")
-    note = "US dollars per image, by what the account paid in top-ups in the last 30 days. The prompt is included, and so are reference images where no line gives them a price."
-    if listed:
-        note += f" Official prices read {OFFICIAL_DAY}; for Seedream 5.0 Pro, the price of single-image generation."
-    return "\n".join([*out, "", f"{note} {source_line(day)}"])
+        for size, official, ours in official_rows(m):
+            gap = percent_below(ours, official)
+            rows.append(f"| {m.get('label', m['id'])} | {size} | {usd(official)} | {usd(ours)} | " + (f"{gap}%" if gap > 0 else "–") + " |")
+    return "\n".join([
+        "| Model | Size | Official price | loopling | Below official |",
+        "| --- | --- | ---: | ---: | ---: |",
+        *rows, "",
+        "US dollars per image. The prompt is included, and so are reference images where no line gives them a price. "
+        f"Ours from [`/v1/models`]({CATALOG_URL}), read on {day}; the official prices read {OFFICIAL_DAY}, for Seedream 5.0 Pro that of single-image generation.",
+    ])
 
 
 def render_limits(models: list[dict]) -> str:
@@ -261,7 +218,7 @@ def render_thousand(models: list[dict], size: str, day: str) -> str:
     rows = [f"| Model | 1 image at {size} | 100 images | 1,000 images |", "| --- | ---: | ---: | ---: |"]
     for m in models:
         rows.append(f"| {m.get('label', m['id'])} | {render_image_rate(m, size)} | {render_image_cost(m, size, '100')} | {render_image_cost(m, size, '1000')} |")
-    return "\n".join([*rows, "", f"Pay as you go, with no reference images. {source_line(day)}"])
+    return "\n".join([*rows, "", f"With no reference images. {source_line(day)}"])
 
 
 def render_image_line(model: dict) -> str:
@@ -272,18 +229,19 @@ def render_image_line(model: dict) -> str:
     return joined([f"{usd(prices[s])} an image at {s}" if i == 0 else f"{usd(prices[s])} at {s}" for i, s in enumerate(sizes)])
 
 
-def render_image_rate(model: dict, size: str, tier: str = "") -> str:
-    prices = image_prices(model, tier)
+def render_image_rate(model: dict, size: str) -> str:
+    prices = model["pricing"]["usd_payg_per_image"]
     if size not in prices:
         raise CatalogError(f"{model['id']}: no price per image at {size}")
     return usd(prices[size])
 
 
-def render_below(model: dict, tier: str = "standard") -> str:
-    for t in model["pricing"].get("volume_tiers") or []:
-        if t.get("tier") == tier and isinstance(t.get("list_multiplier"), (int, float)):
-            return f"{round((1 - t['list_multiplier']) * 100)}%"
-    raise CatalogError(f"{model['id']}: no list multiplier at tier {tier!r}")
+def render_below(model: dict) -> str:
+    """How far below the official price an image is, whatever its size: `23%`."""
+    gaps = {percent_below(ours, official) for size, official, ours in official_rows(model) if not size.startswith("each")}
+    if min(gaps) <= 0:
+        raise CatalogError(f"{model['id']}: not below the official price at every size")
+    return f"{min(gaps)}%" if len(gaps) == 1 else f"{min(gaps)}% to {max(gaps)}%"
 
 
 def whole(value: str, what: str) -> int:
@@ -293,7 +251,7 @@ def whole(value: str, what: str) -> int:
 
 
 def with_references(model: dict, size: str, references: int) -> float:
-    """One image's exact price with so many references, pay as you go."""
+    """One image's exact price with so many references."""
     prices = model["pricing"]["usd_payg_per_image"]
     if size not in prices:
         raise CatalogError(f"{model['id']}: no price per image at {size}")
@@ -304,7 +262,7 @@ def with_references(model: dict, size: str, references: int) -> float:
 
 
 def render_image_cost(model: dict, size: str, images: str, references: str = "0") -> str:
-    """What N images cost, pay as you go: the balance counts whole cents and carries what each image's rounding up
+    """What N images cost: the balance counts whole cents and carries what each image's rounding up
     overpaid to the next, so N images cost their exact sum, rounded up to the cent once."""
     count = whole(images, "images")
     cents = math.ceil(round(with_references(model, size, int(references)) * count * 100, 6))
@@ -312,7 +270,7 @@ def render_image_cost(model: dict, size: str, images: str, references: str = "0"
 
 
 def render_per(model: dict, size: str, dollars: str) -> str:
-    """How many images a sum buys, pay as you go: the most whose exact sum, rounded up to the cent, fits in it."""
+    """How many images a sum buys: the most whose exact sum, rounded up to the cent, fits in it."""
     budget = whole(dollars, "usd")
     prices = model["pricing"]["usd_payg_per_image"]
     if size not in prices:
@@ -420,8 +378,8 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
     def many() -> list[dict]:
         return [one(i) for i in params["models"].split(",")]
 
-    if kind == "ladder":
-        return render_ladder(many(), day)
+    if kind == "official":
+        return render_official(many(), day)
     if kind == "limits":
         return render_limits(many())
     if kind == "thousand":
@@ -429,15 +387,15 @@ def render_block(spec: str, catalog: dict, day: str) -> str:
     if kind == "line":
         return render_image_line(one(params["model"]))
     if kind == "rate":
-        return render_image_rate(one(params["model"]), params["size"], params.get("tier", ""))
+        return render_image_rate(one(params["model"]), params["size"])
     if kind == "below":
-        return render_below(one(params["model"]), params.get("tier", "standard"))
+        return render_below(one(params["model"]))
     if kind == "cost":
         return render_image_cost(one(params["model"]), params["size"], params["images"], params.get("references", "0"))
     if kind == "each":
         return usd(with_references(one(params["model"]), params["size"], int(params["references"])))
     if kind == "reference":
-        return usd(reference_price(one(params["model"]), params.get("tier", "")))
+        return usd(reference_price(one(params["model"])))
     if kind == "per":
         return render_per(one(params["model"]), params["size"], params["usd"])
     if kind == "sizes":
