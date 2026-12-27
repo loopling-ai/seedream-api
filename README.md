@@ -5,7 +5,7 @@ Seedream 5.5 costs <!-- prices:start line model=seedream-5.5 -->$0.0154 an image
 **Same model. Less per image.**
 Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite and 4.5 by REST API: a prompt, and up to 10 images to edit or combine, in; one image out, up to 4K. One key, three calls.
 
-[Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/images)
+[In Claude Code, Codex and Cursor](#seedream-mcp-server-for-claude-code-codex-and-cursor) · [Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/images)
 
 Model pages: [Seedream 5.5](https://loopling.ai/developers/models/seedream-5.5) · [5.0 Pro](https://loopling.ai/developers/models/seedream-5.0-pro) · [5.0 Flash](https://loopling.ai/developers/models/seedream-5.0-flash) · [5.0 Lite](https://loopling.ai/developers/models/seedream-5.0-lite) · [4.5](https://loopling.ai/developers/models/seedream-4.5)
 
@@ -104,6 +104,19 @@ An image at a link is read once the generation starts: one that can't be used en
 Every model's limits: [Models & pricing](https://loopling.ai/developers/docs/models).
 
 ## Quickstart
+
+### Seedream MCP server for Claude Code, Codex and Cursor
+
+Add our MCP server, sign in with your browser, and ask for an image in the chat, from words or from your own pictures. You need no API key, only one top-up, from $10.
+
+```bash
+claude mcp add --transport http --scope user loopling https://loopling.ai/mcp  # Claude Code
+codex mcp add loopling --url https://loopling.ai/mcp  # Codex
+```
+
+Cursor, Gemini CLI, Claude's chat, and how to set what each may spend: [video and image generation MCP server](https://github.com/loopling-ai/video-generation-mcp).
+
+### Seedream from your own code
 
 You need a loopling account with one completed top-up, from $10, then a key from [API keys](https://loopling.ai/developers/keys). Set it as `LOOPLING_API_KEY`.
 
