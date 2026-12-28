@@ -2,8 +2,8 @@
   "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/loopling-ai/seedream-api",
   "public_key": "pk_t878KgILu3GRGvbZvLB59",
-  "projectTitle": "Seedream API",
-  "description": "Generate and edit images with Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite and 4.5 by REST API: one image from a prompt, or from a prompt and up to 10 images to edit or combine.",
+  "projectTitle": "Seedream API by loopling (third-party)",
+  "description": "Seedream API by loopling, a third-party provider: generate and edit images with Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite and 4.5 by REST, one image from a prompt, or from a prompt and up to 10 images to edit or combine.",
   "excludeFolders": [
     "scripts",
     ".github"
