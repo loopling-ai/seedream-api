@@ -25,7 +25,7 @@ Model pages: [Seedream 5.5](https://loopling.ai/developers/models/seedream-5.5) 
 | Seedream 5.0 Lite | 2K or 4K | $0.0350 | $0.0269 | 23% |
 | Seedream 4.5 | 2K or 4K | $0.0400 | $0.0308 | 23% |
 
-US dollars per image. The prompt is included, and so are reference images where no line gives them a price. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026; the official prices read December 27, 2026, for Seedream 5.0 Pro that of single-image generation.
+US dollars per image. The prompt is included, and so are reference images where no line gives them a price. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026; the official prices read December 27, 2026, for Seedream 5.0 Pro that of single-image generation.
 <!-- prices:end -->
 
 The same figures explained, with what an edit costs: [Seedream API pricing](https://loopling.ai/developers/guides/seedream-api-pricing).
@@ -41,7 +41,7 @@ What 100 and 1,000 images cost:
 | Seedream 5.0 Lite | $0.0269 | $2.69 | $26.90 |
 | Seedream 4.5 | $0.0308 | $3.08 | $30.80 |
 
-With no reference images. From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+With no reference images. From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
 <!-- prices:end -->
 
 Your balance counts whole cents, so each image charges a whole number of them, and what rounding up leaves over comes off your next image: together, your images cost their exact sum, rounded up to the cent once.
@@ -431,6 +431,7 @@ Video, on the same key:
 <!-- prices:start siblings self=none -->
 | Model | `model` | From, per second | Length | Code |
 | --- | --- | ---: | --- | --- |
+| MAGI-2.5 | `magi-2.5` | $0.0770 at 1080p | 4–30 s | [Model page](https://loopling.ai/developers/models/magi-2.5) |
 | PixVerse V7 | `pixverse-v7` | $0.0270 at 480p | 4–60 s | [pixverse-v7-api](https://github.com/loopling-ai/pixverse-v7-api) |
 | Gemini Omni 1.2 Flash | `omni-1.2-flash` | $0.0535 at 720p | 3–15 s | [Model page](https://loopling.ai/developers/models/omni-1.2-flash) |
 | Seedance 2.6 | `seedance-2.6` | $0.1690 at 720p | 4–30 s | [seedance-2.6-api](https://github.com/loopling-ai/seedance-2.6-api) |
@@ -446,7 +447,7 @@ Video, on the same key:
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 27, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
 <!-- prices:end -->
 
 ---
