@@ -424,7 +424,7 @@ Images are kept until you delete them.
 
 ## Same key, other models
 
-Google's Nano Banana 3 makes and edits images on the same endpoint, from up to 14 of yours: <!-- prices:start line model=nano-banana-3 -->$0.0258 an image at 1K and $0.0388 at 2K<!-- prices:end -->. Its code: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).
+Google's Nano Banana 3 makes and edits images on the same endpoint, from up to 14 of yours: <!-- prices:start line model=nano-banana-3 -->$0.0258 an image at 1K, $0.0388 at 2K and $0.0870 at 4K<!-- prices:end -->. Its code: [nano-banana-3-api](https://github.com/loopling-ai/nano-banana-3-api).
 
 Video, on the same key:
 
