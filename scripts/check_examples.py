@@ -13,7 +13,7 @@ Nothing here calls the API or needs a key. It checks that
     is that kind of file by its first bytes. Links into the API itself (`/v1/...`) and the MCP server (`/mcp`) need a sign-in and are not fetched.
     `--offline` skips the fetching and keeps the rest;
   - every request body an example sends to `POST /v1/images/generations` is one the API admits: only the fields
-    it takes, one of the five Seedream models, a prompt of 1–10,000 characters, a `size` and an `aspect_ratio` that
+    it takes, one of the three Seedream models, a prompt of 1–10,000 characters, a `size` and an `aspect_ratio` that
     model has, at most its 10 or 6 `reference_images`, each a public https PNG, JPEG or WebP link, an https
     `webhook_url` and `metadata` an object of at most 4 KB. Online, each reference is read: a PNG, JPEG or WebP by
     its first bytes, and all of one request's together 24 MB or less; and the limits kept here are held to the ones
@@ -189,8 +189,6 @@ IMAGE_MODELS = {
     "seedream-5.5": (("1.5K", "2K", "3K"), ASPECTS, 10),
     "seedream-5.0-pro": (("1.5K", "2K"), (*ASPECTS, "9:21"), 10),
     "seedream-5.0-flash": (("1.5K", "2K"), ASPECTS, 10),
-    "seedream-5.0-lite": (("2K", "4K"), ASPECTS, 6),
-    "seedream-4.5": (("2K", "4K"), ASPECTS, 6),
 }
 DEFAULT_SIZE, DEFAULT_ASPECT = "2K", "1:1"
 MAX_PROMPT_CHARS = 10_000

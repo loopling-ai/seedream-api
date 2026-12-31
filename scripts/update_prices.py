@@ -62,8 +62,6 @@ OFFICIAL = {
     "seedream-5.5": {"1.5K": 0.02, "2K": 0.035, "3K": 0.079, "reference": 0.008},
     "seedream-5.0-pro": {"1.5K": 0.045, "2K": 0.09, "reference": 0.003},
     "seedream-5.0-flash": {"1.5K": 0.018, "2K": 0.018},
-    "seedream-5.0-lite": {"2K": 0.035, "4K": 0.035},
-    "seedream-4.5": {"2K": 0.04, "4K": 0.04},
 }
 BLOCK = re.compile(r"<!-- prices:start ([^>]*?) -->(.*?)<!-- prices:end -->", re.S)
 DATE_IN_BLOCK = re.compile(r"read on ([A-Z][a-z]+ \d{1,2}, \d{4})")

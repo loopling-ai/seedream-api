@@ -1,17 +1,17 @@
 # Seedream API
 
-loopling sells the Seedream API pay as you go, with no subscription. Seedream 5.5 costs <!-- prices:start line model=seedream-5.5 -->$0.0154 an image at 1.5K, $0.0269 at 2K and $0.0608 at 3K<!-- prices:end -->. Seedream 5.0 Pro costs <!-- prices:start line model=seedream-5.0-pro -->$0.0346 an image at 1.5K and $0.0693 at 2K<!-- prices:end -->, Seedream 5.0 Flash <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end -->, Seedream 5.0 Lite <!-- prices:start line model=seedream-5.0-lite -->$0.0269 an image at 2K or 4K<!-- prices:end --> and Seedream 4.5 <!-- prices:start line model=seedream-4.5 -->$0.0308 an image at 2K or 4K<!-- prices:end -->. All five are <!-- prices:start below model=seedream-5.5 -->23%<!-- prices:end --> below the official price, and a failed image costs nothing.
+loopling sells the Seedream API pay as you go, with no subscription. Seedream 5.5 costs <!-- prices:start line model=seedream-5.5 -->$0.0154 an image at 1.5K, $0.0269 at 2K and $0.0608 at 3K<!-- prices:end -->. Seedream 5.0 Pro costs <!-- prices:start line model=seedream-5.0-pro -->$0.0346 an image at 1.5K and $0.0693 at 2K<!-- prices:end -->, and Seedream 5.0 Flash <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end -->. All three are <!-- prices:start below model=seedream-5.5 -->23%<!-- prices:end --> below the official price, and a failed image costs nothing.
 
 **Same model. Less per image.**
-Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite and 4.5 by REST API: a prompt, and up to 10 images to edit or combine, in; one image out, up to 4K. One key, three calls.
+Seedream 5.5, 5.0 Pro and 5.0 Flash by REST API: a prompt, and up to 10 images to edit or combine, in; one image out, up to 3840 × 2160 pixels. One key, three calls.
 
 [In Claude Code, Codex and Cursor](#seedream-mcp-server-for-claude-code-codex-and-cursor) · [Get a key](https://loopling.ai/developers/keys) · [Every price](https://loopling.ai/developers/pricing) · [API docs](https://loopling.ai/developers/docs/images)
 
-Model pages: [Seedream 5.5](https://loopling.ai/developers/models/seedream-5.5) · [5.0 Pro](https://loopling.ai/developers/models/seedream-5.0-pro) · [5.0 Flash](https://loopling.ai/developers/models/seedream-5.0-flash) · [5.0 Lite](https://loopling.ai/developers/models/seedream-5.0-lite) · [4.5](https://loopling.ai/developers/models/seedream-4.5)
+Model pages: [Seedream 5.5](https://loopling.ai/developers/models/seedream-5.5) · [5.0 Pro](https://loopling.ai/developers/models/seedream-5.0-pro) · [5.0 Flash](https://loopling.ai/developers/models/seedream-5.0-flash)
 
 ## Seedream API price per image
 
-<!-- prices:start official models=seedream-5.5,seedream-5.0-pro,seedream-5.0-flash,seedream-5.0-lite,seedream-4.5 -->
+<!-- prices:start official models=seedream-5.5,seedream-5.0-pro,seedream-5.0-flash -->
 | Model | Size | Official price | loopling | Below official |
 | --- | --- | ---: | ---: | ---: |
 | Seedream 5.5 | 1.5K | $0.0200 | $0.0154 | 23% |
@@ -22,26 +22,22 @@ Model pages: [Seedream 5.5](https://loopling.ai/developers/models/seedream-5.5) 
 | Seedream 5.0 Pro | 2K | $0.0900 | $0.0693 | 23% |
 | Seedream 5.0 Pro | each reference after the first | $0.0030 | $0.0023 | 23% |
 | Seedream 5.0 Flash | 1.5K or 2K | $0.0180 | $0.0138 | 23% |
-| Seedream 5.0 Lite | 2K or 4K | $0.0350 | $0.0269 | 23% |
-| Seedream 4.5 | 2K or 4K | $0.0400 | $0.0308 | 23% |
 
-US dollars per image. The prompt is included, and so are reference images where no line gives them a price. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026; the official prices read December 27, 2026, for Seedream 5.0 Pro that of single-image generation.
+US dollars per image. The prompt is included, and so are reference images where no line gives them a price. Ours from [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026; the official prices read December 27, 2026, for Seedream 5.0 Pro that of single-image generation.
 <!-- prices:end -->
 
 The same figures explained, with what an edit costs: [Seedream API pricing](https://loopling.ai/developers/guides/seedream-api-pricing).
 
 What 100 and 1,000 images cost:
 
-<!-- prices:start thousand models=seedream-5.5,seedream-5.0-pro,seedream-5.0-flash,seedream-5.0-lite,seedream-4.5 size=2K -->
+<!-- prices:start thousand models=seedream-5.5,seedream-5.0-pro,seedream-5.0-flash size=2K -->
 | Model | 1 image at 2K | 100 images | 1,000 images |
 | --- | ---: | ---: | ---: |
 | Seedream 5.5 | $0.0269 | $2.69 | $26.90 |
 | Seedream 5.0 Pro | $0.0693 | $6.93 | $69.30 |
 | Seedream 5.0 Flash | $0.0138 | $1.38 | $13.80 |
-| Seedream 5.0 Lite | $0.0269 | $2.69 | $26.90 |
-| Seedream 4.5 | $0.0308 | $3.08 | $30.80 |
 
-With no reference images. From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
+With no reference images. From [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026.
 <!-- prices:end -->
 
 Your balance counts whole cents, so each image charges a whole number of them, and what rounding up leaves over comes off your next image: together, your images cost their exact sum, rounded up to the cent once.
@@ -54,22 +50,20 @@ curl https://loopling.ai/v1/models
 
 ## Which Seedream model
 
-<!-- prices:start limits models=seedream-5.5,seedream-5.0-pro,seedream-5.0-flash,seedream-5.0-lite,seedream-4.5 -->
+<!-- prices:start limits models=seedream-5.5,seedream-5.0-pro,seedream-5.0-flash -->
 | Model | `model` | Sizes | Aspect ratios | Reference images |
 | --- | --- | --- | --- | --- |
 | Seedream 5.5 | `seedream-5.5` | 1.5K, 2K, 3K | 8 | up to 10 |
 | Seedream 5.0 Pro | `seedream-5.0-pro` | 1.5K, 2K | 9 | up to 10 |
 | Seedream 5.0 Flash | `seedream-5.0-flash` | 1.5K, 2K | 8 | up to 10 |
-| Seedream 5.0 Lite | `seedream-5.0-lite` | 2K, 4K | 8 | up to 6 |
-| Seedream 4.5 | `seedream-4.5` | 2K, 4K | 8 | up to 6 |
 <!-- prices:end -->
 
 - **The lowest price:** `seedream-5.0-flash`, <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end -->, reference images included.
-- **4K:** `seedream-5.0-lite` or `seedream-4.5`. On both, 4K costs what 2K does.
+- **The largest image:** `seedream-5.5` at 3K, 3840 × 2160 pixels at `16:9`.
 - **Drafts, then the final:** `seedream-5.5`, from <!-- prices:start rate model=seedream-5.5 size=1.5K -->$0.0154<!-- prices:end --> at 1.5K up to 3K.
 - **Many reference images:** `seedream-5.0-pro` includes the first and charges less for each one after it. At 1.5K with 5 of them an image costs <!-- prices:start each model=seedream-5.0-pro size=1.5K references=5 -->$0.0438<!-- prices:end -->, against <!-- prices:start each model=seedream-5.5 size=1.5K references=5 -->$0.0459<!-- prices:end --> on `seedream-5.5`.
 
-All five take the same request: only `model` changes.
+All three take the same request: only `model` changes.
 
 ## At a glance
 
@@ -79,20 +73,20 @@ All five take the same request: only `model` changes.
 | Size | One of the model's own; `2K` when you leave it out |
 | Aspect ratio | <!-- prices:start ratios model=seedream-5.5 -->`1:1`, `2:3`, `3:2`, `3:4`, `4:3`, `9:16`, `16:9`, `21:9`<!-- prices:end -->, and `9:21` on `seedream-5.0-pro`; `1:1` when you leave it out |
 | Starts from | A prompt, or a prompt and images to edit or combine |
-| Reference images | Up to <!-- prices:start refs model=seedream-5.5 -->10<!-- prices:end -->, or <!-- prices:start refs model=seedream-4.5 -->6<!-- prices:end --> on 5.0 Lite and 4.5: PNG, JPEG or WebP, <!-- prices:start refbytes model=seedream-5.5 -->24 MB<!-- prices:end --> in all, each a public `https` link or a file you uploaded |
+| Reference images | Up to <!-- prices:start refs model=seedream-5.5 -->10<!-- prices:end -->: PNG, JPEG or WebP, <!-- prices:start refbytes model=seedream-5.5 -->24 MB<!-- prices:end --> in all, each a public `https` link or a file you uploaded |
 | Prompt | Up to <!-- prices:start chars model=seedream-5.5 -->10,000<!-- prices:end --> characters |
 | Out | One image a request, a JPEG or a PNG as the model made it: `content_type` says which |
 | Kept | Until you delete it. `image.url` is valid for 7 days; read the generation again for a fresh one |
 | Webhooks | `image.generation.succeeded` and `image.generation.failed` |
 | At once | Up to 50 generations an account, images and videos together |
 
-At `16:9`, `1.5K` is 1920 × 1080 pixels, `2K` 2560 × 1440, `3K` 3840 × 2160 and `4K` 5404 × 3040. Other ratios keep about as many pixels.
+At `16:9`, `1.5K` is 1920 × 1080 pixels, `2K` 2560 × 1440 and `3K` 3840 × 2160. Other ratios keep about as many pixels.
 
 ## What it does not take
 
 Each of these answers `400` before anything is charged, with a sentence that says what to send instead.
 
-- No size the model doesn't have (`invalid_size`): 4K is 5.0 Lite's and 4.5's, 3K is 5.5's.
+- No size the model doesn't have (`invalid_size`): 3K is 5.5's alone.
 - No ratio the model doesn't have, and no `auto` (`invalid_aspect_ratio`).
 - One image a request: there is no `n`. A field that isn't listed answers `unknown_parameter`.
 - No more reference images than the model takes (`invalid_references`).
@@ -337,7 +331,7 @@ The same code as files: [`quickstart.sh`](examples/quickstart.sh), [`quickstart.
 
 ### What is Seedream?
 
-Seedream is ByteDance's family of image models. Each makes one image from a prompt, or from a prompt and images of yours to edit or combine. On the loopling API the model ids are `seedream-5.5`, `seedream-5.0-pro`, `seedream-5.0-flash`, `seedream-5.0-lite` and `seedream-4.5`.
+Seedream is ByteDance's family of image models. Each makes one image from a prompt, or from a prompt and images of yours to edit or combine. On the loopling API the model ids are `seedream-5.5`, `seedream-5.0-pro` and `seedream-5.0-flash`.
 
 ### How much does the Seedream 5.5 API cost per image?
 
@@ -347,21 +341,13 @@ Seedream is ByteDance's family of image models. Each makes one image from a prom
 
 <!-- prices:start line model=seedream-5.0-pro -->$0.0346 an image at 1.5K and $0.0693 at 2K<!-- prices:end -->. The first reference image is included, and each one after it adds <!-- prices:start reference model=seedream-5.0-pro -->$0.0023<!-- prices:end -->.
 
-### How much does the Seedream 5.0 Lite API cost?
-
-<!-- prices:start line model=seedream-5.0-lite -->$0.0269 an image at 2K or 4K<!-- prices:end -->: 4K costs what 2K does. Up to 6 reference images are included.
-
-### How much does the Seedream 4.5 API cost?
-
-<!-- prices:start line model=seedream-4.5 -->$0.0308 an image at 2K or 4K<!-- prices:end -->, up to 6 reference images included.
-
 ### What is the cheapest Seedream API?
 
-Of the five models, Seedream 5.0 Flash costs the least per image: <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end -->, reference images included.
+Of the three models, Seedream 5.0 Flash costs the least per image: <!-- prices:start line model=seedream-5.0-flash -->$0.0138 an image at 1.5K or 2K<!-- prices:end -->, reference images included.
 
 ### How much below the official price is it?
 
-<!-- prices:start below model=seedream-5.5 -->23%<!-- prices:end -->, on all five models: [both prices side by side](#seedream-api-price-per-image).
+<!-- prices:start below model=seedream-5.5 -->23%<!-- prices:end -->, on all three models: [both prices side by side](#seedream-api-price-per-image).
 
 ### Seedream 5.5 or 5.0 Pro: which costs less?
 
@@ -381,7 +367,7 @@ No. You sign in with Google or with a link we email you, and sign-up isn't limit
 
 ### Can Seedream edit my own photos?
 
-Yes. Send up to 10 images in `reference_images`, or 6 on Seedream 5.0 Lite and 4.5, and say in the prompt what to change, naming each by its place: [Edit and combine images, in Python](#edit-and-combine-images-in-python).
+Yes. Send up to 10 images in `reference_images` and say in the prompt what to change, naming each by its place: [Edit and combine images, in Python](#edit-and-combine-images-in-python).
 
 ### How do I call Seedream from Python?
 
@@ -447,7 +433,7 @@ Video, on the same key:
 | Seedance 2.0 | `seedance-2.0` | $0.0541 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 | Seedance 2.0 Fast | `seedance-2.0-fast` | $0.0375 at 480p | 4–15 s | [seedance-2.0-api](https://github.com/loopling-ai/seedance-2.0-api) |
 
-All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 29, 2026.
+All of them as ComfyUI nodes: [comfyui-loopling-video](https://github.com/loopling-ai/comfyui-loopling-video). The finished film from your script or a brief, on the same key: [loopling 1.1](https://github.com/loopling-ai/ai-film-generator-api). From [`/v1/models`](https://loopling.ai/v1/models), read on December 31, 2026.
 <!-- prices:end -->
 
 ---

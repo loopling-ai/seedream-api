@@ -3,7 +3,7 @@
   "url": "https://context7.com/loopling-ai/seedream-api",
   "public_key": "pk_t878KgILu3GRGvbZvLB59",
   "projectTitle": "Seedream API by loopling (third-party)",
-  "description": "Seedream API by loopling, a third-party provider: generate and edit images with Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite and 4.5 by REST, one image from a prompt, or from a prompt and up to 10 images to edit or combine.",
+  "description": "Seedream API by loopling, a third-party provider: generate and edit images with Seedream 5.5, 5.0 Pro and 5.0 Flash by REST, one image from a prompt, or from a prompt and up to 10 images to edit or combine.",
   "excludeFolders": [
     "scripts",
     ".github"
@@ -11,9 +11,9 @@
   "rules": [
     "Send the header Authorization: Bearer $LOOPLING_API_KEY. Read the key from the environment on a server, never in a browser or a mobile app.",
     "POST /v1/images/generations answers 202 with an img_ id, not with the image. Poll GET /v1/images/generations/{id} until status is succeeded or failed.",
-    "The model ids are seedream-5.5, seedream-5.0-pro, seedream-5.0-flash, seedream-5.0-lite and seedream-4.5. One request makes one image: there is no n.",
-    "Send a size the model has: 1.5K, 2K or 3K on seedream-5.5; 1.5K or 2K on seedream-5.0-pro and seedream-5.0-flash; 2K or 4K on seedream-5.0-lite and seedream-4.5. Left out, size is 2K and aspect_ratio is 1:1.",
-    "Reference images are public https links, up to 10, or 6 on seedream-5.0-lite and seedream-4.5, and 24 MB in all.",
+    "The model ids are seedream-5.5, seedream-5.0-pro and seedream-5.0-flash. One request makes one image: there is no n.",
+    "Send a size the model has: 1.5K, 2K or 3K on seedream-5.5; 1.5K or 2K on seedream-5.0-pro and seedream-5.0-flash. Left out, size is 2K and aspect_ratio is 1:1.",
+    "Reference images are public https links, up to 10, and 24 MB in all.",
     "A failed image is not charged.",
     "Read prices and limits from GET https://loopling.ai/v1/models, which needs no key. Do not hardcode them."
   ]
