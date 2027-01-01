@@ -5,8 +5,8 @@
 
 Reads https://loopling.ai/v1/models (no key needed) and rewrites every block between
 `<!-- prices:start KIND key=value ... -->` and `<!-- prices:end -->`. Text outside the
-markers is never touched. A file is written only when a figure changed; the date in a
-block moves only then, so a second run with the same catalog changes nothing.
+markers is never touched. A file is written only when a figure changed or a new month
+began; the date in a block moves only then, so a second run that day changes nothing.
 
 An image model (`type: "image"`) is priced per image, by size: `pricing.usd_payg_per_image`.
 Where reference images are charged, each one adds `usd_payg_per_reference_image`, after the
@@ -34,7 +34,7 @@ Video models (`type: "video"`, priced per second) are read for one kind:
                                      Every video model on the same key, its price per second at its
                                      first resolution and where its code lives.
 
-The official price is the maker's own, kept in `OFFICIAL` with the day it was read: the catalog holds ours alone.
+The official price is the maker's own, kept in `OFFICIAL`: the catalog holds ours alone.
 
 A model of any other type is left out. Standard library only. Exits non-zero, writing nothing,
 when the catalog cannot be read or lacks a model a block names: every table stays as it was.
@@ -55,9 +55,8 @@ CATALOG_URL = "https://loopling.ai/v1/models"
 USER_AGENT = "loopling-price-tables/1.0 (GitHub Actions; +https://github.com/loopling-ai)"
 RES_ORDER = ["480p", "720p", "1080p", "4k"]
 SIZE_ORDER = ["1K", "1.5K", "2K", "3K", "4K", "8K"]
-# The maker's own API price per image, and per charged reference image, read on OFFICIAL_DAY. For Seedream 5.0 Pro it is the
+# The maker's own API price per image, and per charged reference image, read again on January 1, 2027. For Seedream 5.0 Pro it is the
 # price of single-image generation.
-OFFICIAL_DAY = "December 27, 2026"
 OFFICIAL = {
     "seedream-5.5": {"1.5K": 0.02, "2K": 0.035, "3K": 0.079, "reference": 0.008},
     "seedream-5.0-pro": {"1.5K": 0.045, "2K": 0.09, "reference": 0.003},
@@ -200,7 +199,7 @@ def render_official(models: list[dict], day: str) -> str:
         "| --- | --- | ---: | ---: | ---: |",
         *rows, "",
         "US dollars per image. The prompt is included, and so are reference images where no line gives them a price. "
-        f"Ours from [`/v1/models`]({CATALOG_URL}), read on {day}; the official prices read {OFFICIAL_DAY}, for Seedream 5.0 Pro that of single-image generation.",
+        f"Ours from [`/v1/models`]({CATALOG_URL}), read on {day}; the official prices from the maker's own page, for Seedream 5.0 Pro that of single-image generation.",
     ])
 
 
@@ -426,14 +425,20 @@ def rewrite(text: str, catalog: dict, day: str, keep_dates: bool) -> str:
     return BLOCK.sub(sub, text)
 
 
+def month_turned(text: str, today: str) -> bool:
+    """Whether a block still shows a day of an earlier month than `today` ("January 1, 2027")."""
+    shown = [DATE_IN_BLOCK.search(block.group(2)) for block in BLOCK.finditer(text)]
+    return any(day.group(1).split()[::2] != today.split()[::2] for day in shown if day)
+
+
 def update_file(path: str, catalog: dict, today: str) -> bool:
     with open(path, encoding="utf-8") as f:
         text = f.read()
     if not BLOCK.search(text):
         print(f"{path}: no price blocks")
         return False
-    # Same figures, old dates: nothing to write.
-    if rewrite(text, catalog, today, keep_dates=True) == text:
+    # Same figures, and dates of this month: nothing to write.
+    if rewrite(text, catalog, today, keep_dates=True) == text and not month_turned(text, today):
         print(f"{path}: no figure changed")
         return False
     with open(path, "w", encoding="utf-8") as f:
